@@ -39,6 +39,11 @@
     });
   }
   function num(v) { var n = Number(String(v || '').replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
+  // ชื่ออำเภอจากชีตให้ตรงกับ home-improvement/data/dashboard_data.json (ใช้ "เมือง")
+  function normDistrict(v) {
+    var d = String(v == null ? '' : v).trim().replace(/^(อำเภอ|อ\.)\s*/, '');
+    return d === 'เมืองระยอง' ? 'เมือง' : d;
+  }
   function unique(arr) {
     var seen = {}, out = [];
     arr.forEach(function (v) { v = String(v).trim(); if (v && !seen[v]) { seen[v] = true; out.push(v); } });
@@ -102,9 +107,9 @@
       var agency = String(r['หน่วยดำเนินการ'] || '').trim();
       added.push({
         refCode: code, personName: r['ชื่อ (ปิดบางส่วน)'] || '', age: num(r['อายุ']),
-        statusGroup: r['กลุ่มผู้รับบริการ'] || 'ไม่ระบุ', subdistrict: agency, district: r['อำเภอ'] || '',
+        statusGroup: String(r['กลุ่มผู้รับบริการ'] || '').trim() || 'ไม่ระบุ', subdistrict: agency, district: normDistrict(r['อำเภอ']),
         budget: Math.round(num(r['งบประมาณ']) * 100) / 100, sourceYearLabel: String(r['ปีงบประมาณ'] || '').trim(),
-        projectStatus: r['สถานะ'] || 'กำลังดำเนินการ',
+        projectStatus: String(r['สถานะ'] || '').trim() || 'กำลังดำเนินการ',
         disabilityTypes: String(r['ประเภทความพิการ'] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         agency: agency, updatedAt: String(r['อัปเดตล่าสุด'] || '')
       });

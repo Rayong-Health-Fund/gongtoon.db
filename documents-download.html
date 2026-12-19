@@ -862,7 +862,8 @@ if (localStorage.getItem('gov-contrast') === 'true') {
   try {
     var rfu = JSON.parse(localStorage.getItem('rf_user') || 'null');
     if (rfu && rfu.token) {
-      document.getElementById('indexUserName').textContent = rfu.name || rfu.email;
+      var userNameEl = document.getElementById('indexUserName');
+      if (userNameEl) userNameEl.textContent = rfu.name || rfu.email;
     }
   } catch (e) {
     console.error('Error loading user info:', e);

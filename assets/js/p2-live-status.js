@@ -32,6 +32,12 @@
     return rows.filter(function (r) { return r.some(function (x) { return x !== ''; }); });
   }
   function num(v) { var n = Number(String(v || '').replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
+  function clean(v) { return String(v == null ? '' : v).trim(); }
+  // ชื่ออำเภอจากชีตให้ตรงกับ equipment-loan/data/dashboard_data.json (ใช้ "เมืองระยอง")
+  function normDistrict(v) {
+    var d = clean(v).replace(/^(อำเภอ|อ\.)\s*/, '');
+    return d === 'เมือง' ? 'เมืองระยอง' : d;
+  }
 
   function readStatus(text) {
     var rows = parseCsv(text.replace(/^﻿/, ''));
@@ -43,7 +49,7 @@
     if (col['หน่วยบริการ'] < 0 || col['พร้อมให้ยืม'] < 0) throw new Error('unexpected status sheet header');
     var map = {};
     rows.slice(1).forEach(function (r) {
-      map[r[col['อำเภอ']] + '|' + r[col['หน่วยบริการ']] + '|' + r[col['ชื่ออุปกรณ์']]] = {
+      map[normDistrict(r[col['อำเภอ']]) + '|' + clean(r[col['หน่วยบริการ']]) + '|' + clean(r[col['ชื่ออุปกรณ์']])] = {
         available: num(r[col['พร้อมให้ยืม']]), borrowed: num(r[col['ยืมใช้งาน']]),
         damaged: num(r[col['ชำรุด']]), disposed: num(r[col['จำหน่าย']]),
         updated: col['อัปเดตล่าสุด'] < 0 ? '' : String(r[col['อัปเดตล่าสุด']] || '')
@@ -53,10 +59,12 @@
   }
 
   function merge(json, live) {
-    var latest = '';
+    var latest = '', used = {};
     json.equipment.forEach(function (e) {
-      var s = live[e.district + '|' + e.agency + '|' + e.equipment_name];
+      var key = normDistrict(e.district) + '|' + clean(e.agency) + '|' + clean(e.equipment_name);
+      var s = live[key];
       if (!s) return;
+      used[key] = true;
       e.available_qty = s.available;
       e.borrowed_qty = s.borrowed;
       e.damaged_qty = s.damaged;
@@ -79,6 +87,8 @@
       u.damaged_qty = t.damaged; u.disposed_qty = t.disposed;
       u.total_qty = t.available + t.borrowed + t.damaged;
     });
+    var unmatched = Object.keys(live).filter(function (k) { return !used[k]; });
+    if (unmatched.length) console.warn('[P2] live status rows with no matching unit/item in Excel data:', unmatched);
     json.live = { ok: true, updatedAt: latest };
     return json;
   }
@@ -111,7 +121,11 @@
     });
     cached = Promise.all([base, status]).then(function (both) {
       var json = both[0];
-      if (both[1]) return merge(json, both[1]);
+      if (both[1]) {
+        // merge on a copy so a half-applied merge never reaches the page
+        try { return merge(JSON.parse(JSON.stringify(json)), both[1]); }
+        catch (e) { console.warn('[P2] live status unreadable, using Excel figures:', e.message); }
+      }
       json.live = { ok: false, updatedAt: '' };
       return json;
     });

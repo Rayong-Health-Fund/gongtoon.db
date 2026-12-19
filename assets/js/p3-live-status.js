@@ -39,6 +39,9 @@
     });
   }
   function num(v) { var n = Number(String(v || '').replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
+  // same district-name rule as network-capacity/generate_data.js
+  var DISTRICT_ALIASES = { 'เมือง': 'เมืองระยอง' };
+  function normDistrict(d) { var t = String(d || '').trim().replace(/^(อำเภอ|อ\.)\s*/, ''); return DISTRICT_ALIASES[t] || t; }
   function key(y, u, n) { return String(y).trim() + '|' + String(u).trim() + '|' + String(n).replace(/\s+/g, ' ').trim(); }
 
   function fetchText(url) {
@@ -56,7 +59,8 @@
     var byKey = {}, added = 0, updated = 0;
     json.records.forEach(function (r) { byKey[key(r.y, r.u, r.n)] = r; });
     rows.forEach(function (row) {
-      var y = num(row['ปีงบประมาณ']), u = row['หน่วยบริการ'], n = row['ชื่อโครงการ'], s = row['สถานะ'];
+      var y = num(row['ปีงบประมาณ']), u = String(row['หน่วยบริการ'] || '').trim(),
+        n = String(row['ชื่อโครงการ'] || '').trim(), s = String(row['สถานะ'] || '').trim();
       if (!y || !u || !n || !s) return;
       var existing = byKey[key(y, u, n)];
       if (existing) {
@@ -64,7 +68,7 @@
         if (existing.s !== s) { existing.s = s; updated++; }
         return;
       }
-      var rec = { y: y, d: row['อำเภอ'], u: u, b: num(row['งบประมาณ']), n: n, s: s, code: row['รหัสโครงการ'] || '', updated: row['อัปเดตล่าสุด'] || '' };
+      var rec = { y: y, d: normDistrict(row['อำเภอ']), u: u, b: num(row['งบประมาณ']), n: n, s: s, code: row['รหัสโครงการ'] || '', updated: row['อัปเดตล่าสุด'] || '' };
       json.records.push(rec);
       byKey[key(y, u, n)] = rec;
       added++;

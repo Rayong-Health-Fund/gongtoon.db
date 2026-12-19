@@ -43,6 +43,15 @@ function parseCsv(text) {
   return rows.filter(r => r.some(cell => cell !== ''));
 }
 
+// The source sheet spells อำเภอเมืองระยอง two ways ("เมือง" and "เมืองระยอง"),
+// which split one district into two groups. Use the common full name.
+// (assets/js/p3-live-status.js applies the same rule to live Sheet rows.)
+const DISTRICT_ALIASES = { 'เมือง': 'เมืองระยอง' };
+function normDistrict(d) {
+  const t = String(d || '').trim().replace(/^(อำเภอ|อ\.)\s*/, '');
+  return DISTRICT_ALIASES[t] || t;
+}
+
 function main() {
   // also collapse a Thai vowel/tone mark typed twice ("สิิงห์" -> "สิงห์")
   const raw = fs.readFileSync(SOURCE_CSV, 'utf8').replace(/^﻿/, '')
@@ -56,7 +65,7 @@ function main() {
     const statusRaw = String(cols[idx['สถานะ_รายงานผล']] || '').trim();
     return {
       y: Number(cols[idx['ปี_งบประมาณ']]) || cols[idx['ปี_งบประมาณ']],
-      d: (cols[idx['ชื่อ_อำเภอ']] || '').trim(),
+      d: normDistrict(cols[idx['ชื่อ_อำเภอ']]),
       u: (cols[idx['ชื่อ_หน่อยบริการ']] || '').trim(),
       b: Number(String(cols[idx['จำนวนเงิน']] || '0').replace(/[^\d.-]/g, '')) || 0,
       n: (cols[idx['ชื่อ_โครงการ']] || '').trim(),

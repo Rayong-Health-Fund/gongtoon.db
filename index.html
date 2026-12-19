@@ -442,9 +442,10 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 }
 
 .search-input:focus {
-  outline: none;
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 1px;
   border-color: var(--primary-blue);
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
 }
 
 /* PROJECT CARDS */
@@ -545,15 +546,15 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 /* PROJECT COLORS */
 .project-1 .project-icon { background: #10b981; color: white; }
 .project-1 .project-label { background: #d1fae5; color: #065f46; }
-.project-1 .stat-item-value { color: #10b981; }
+.project-1 .stat-item-value { color: #047857; }
 
 .project-2 .project-icon { background: #f59e0b; color: white; }
 .project-2 .project-label { background: #fef3c7; color: #92400e; }
-.project-2 .stat-item-value { color: #f59e0b; }
+.project-2 .stat-item-value { color: #b45309; }
 
 .project-3 .project-icon { background: #14b8a6; color: white; }
 .project-3 .project-label { background: #ccfbf1; color: #0f766e; }
-.project-3 .stat-item-value { color: #14b8a6; }
+.project-3 .stat-item-value { color: #0f766e; }
 
 .project-4 .project-icon { background: #8b5cf6; color: white; }
 .project-4 .project-label { background: #ede9fe; color: #5b21b6; }
@@ -691,9 +692,10 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 }
 
 .modal-search-input:focus {
-  outline: none;
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 1px;
   border-color: var(--primary-blue);
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
 }
 
 /* TABLES - OPTIMIZED */
@@ -798,11 +800,11 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   font-size: 1.2rem;
   font-weight: 800;
   margin-bottom: 0.15rem;
-  color: #f59e0b;
+  color: #b45309;
 }
 
 .summary-card-label {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-gray);
   font-weight: 500;
 }
@@ -883,7 +885,7 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 
 .year-select { width: 100%; padding: 0.625rem 0.875rem; font-size: 0.95rem; border: 2px solid var(--border-light); 
   border-radius: 8px; background: var(--white); font-family: 'Sarabun', sans-serif; font-weight: 600; cursor: pointer; }
-.year-select:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1); }
+.year-select:focus { outline: 2px solid var(--primary-blue); outline-offset: 1px; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2); }
 .filter-row { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-end; flex-wrap: wrap; }
 .filter-group { flex: 1; min-width: 200px; }
 .filter-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-dark); font-size: 0.875rem; }
@@ -912,13 +914,15 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   .summary-cards { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .summary-card { padding: 0.35rem 0.3rem; }
   .summary-card-value { font-size: 1rem; }
-  .summary-card-label { font-size: 0.65rem; }
+  .summary-card-label { font-size: 0.8125rem; }
   .tabs-container { gap: 0.35rem; flex-wrap: wrap; }
-  .tab-btn { padding: 0.4rem 0.6rem; font-size: 0.78rem; }
-  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] {
+  .tab-btn { padding: 0.4rem 0.6rem; font-size: 0.8125rem; }
+  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"],
+  #tab3-dashboard > div[style*="grid-template-columns:1fr 1fr"] {
     display: block !important;
   }
-  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div {
+  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div,
+  #tab3-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div {
     margin-bottom: 0.75rem;
   }
   .chart-container { height: 200px !important; padding: 0.5rem !important; }
@@ -1403,7 +1407,7 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   padding: 1.5rem 1rem 1rem;
 }
 .accordion-section-title {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--text-gray);
   text-transform: uppercase;
@@ -1432,6 +1436,17 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* keyboard focus ring (a11y) — shows only for keyboard users */
+.acc-header:focus-visible,
+[role="button"]:focus-visible,
+.p2-click:focus-visible,
+.gallery-dot:focus-visible,
+.tab-btn:focus-visible {
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.acc-header:focus-visible { outline-offset: -3px; }
 .acc-icon-wrap {
   width: 44px; height: 44px;
   border-radius: 12px;
@@ -1445,11 +1460,11 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 .acc-p4 .acc-icon-wrap { background: #fdf2f8; }
 .acc-text { flex: 1; min-width: 0; }
 .acc-number {
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  opacity: 0.55;
+  opacity: 0.8;
   color: var(--text-dark);
   display: block;
 }
@@ -1476,7 +1491,7 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   line-height: 1.1;
 }
 .acc-mini-stat-lbl {
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   color: var(--text-gray);
   display: block;
 }
@@ -1630,19 +1645,23 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 .p1-dist-badge { font-size:0.65rem; background:#d1fae5; color:#065f46; padding:2px 8px; border-radius:10px; white-space:nowrap; flex-shrink:0; }
 .p1-dist-chevron { font-size:0.78rem; color:var(--text-gray); transition:transform 0.25s ease; flex-shrink:0; }
 .p1-dist-body { display:none; border-top:1px solid var(--border-light); }
+/* P1 live-data status badge (markup built in JS) — readable size, matches pill style of the site */
+#p1-live-status > span { font-size:0.8125rem !important; font-weight:600; line-height:1.5; padding:0.25rem 0.75rem !important; border-radius:999px !important; }
 .p1-sd-row:hover td { background:#f8fafc; }
 @media (max-width:600px) {
   .p1-dist-meta { display:none; }
   #p1-dashboard .chart-container { height:160px !important; }
-  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] { display:block !important; }
-  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div { margin-bottom:0.75rem; }
+  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"],
+  #tab3-dashboard > div[style*="grid-template-columns:1fr 1fr"] { display:block !important; }
+  #tab1-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div,
+  #tab3-dashboard > div[style*="grid-template-columns:1fr 1fr"] > div { margin-bottom:0.75rem; }
 }
 
 /* ── PROJECT 2 EQUIPMENT ─────────────────────────── */
 /* Service center list */
 .p2-search-wrap { margin-bottom:0.5rem; }
 .p2-search-input { width:100%; padding:0.3rem 0.6rem; font-size:0.78rem; border:1.5px solid var(--border-light); border-radius:7px; font-family:Sarabun,sans-serif; background:var(--white); }
-.p2-search-input:focus { outline:none; border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,0.12); }
+.p2-search-input:focus { outline:2px solid #b45309; outline-offset:1px; border-color:#b45309; box-shadow:0 0 0 3px rgba(245,158,11,0.25); }
 .p2-center-list { max-height:220px; overflow-y:auto; border:1px solid var(--border-light); border-radius:8px; background:var(--white); margin-bottom:1rem; }
 .p2-center-item { display:flex; align-items:center; gap:0.5rem; padding:0.42rem 0.7rem; border-bottom:1px solid var(--border-light); flex-wrap:wrap; }
 .p2-center-item:last-child { border-bottom:none; }
@@ -1959,14 +1978,14 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
   border-top: 3px solid #14b8a6;
 }
 .p4-chart-card-title {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #1e293b;
   margin: 0 0 0.1rem;
   line-height: 1.3;
 }
 .p4-chart-card-sub {
-  font-size: 0.67rem;
+  font-size: 0.8125rem;
   color: #6b7280;
   margin: 0 0 0.5rem;
   line-height: 1.3;
@@ -2327,7 +2346,7 @@ body.gov-contrast .hero { background: #000 !important; border-bottom: 2px solid 
 
   <div style="width:156px;height:156px;margin-bottom:1.5rem;animation:bounce-pulse 1.8s ease-in-out infinite;
     border-radius:50%;background:#fff;padding:8px;box-shadow:0 8px 32px rgba(0,0,0,0.2);">
-    <img src="assets/img/logo.jpg" alt="logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+    <img src="assets/img/logo.jpg" alt="ตราสัญลักษณ์กองทุนหลักประกันสุขภาพจังหวัดระยอง" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
   </div>
 
   <h1 style="font-size:clamp(1.45rem,7vw,2.2rem);font-weight:800;margin:0 0 0.5rem 0;line-height:1.2;letter-spacing:-0.5px;">กองทุนหลักประกันสุขภาพ จังหวัดระยอง</h1>
@@ -2445,7 +2464,17 @@ function loadGalleryCarousel() {
       document.getElementById('galleryCarouselSection').style.display = 'block';
       startGalleryAutoplay();
     })
-    .catch(function() { /* gallery is a nice-to-have; fail silently */ });
+    .catch(function(err) {
+      // gallery is a nice-to-have; show a plain note instead of failing silently
+      console.warn('[Gallery] load failed:', err);
+      var sec = document.getElementById('galleryCarouselSection');
+      var car = document.getElementById('galleryCarousel');
+      if (!sec || !car) return;
+      car.style.aspectRatio = 'auto';
+      car.innerHTML = '<p style="margin:0;padding:1rem;text-align:center;font-size:0.82rem;color:#6b7280;">'
+        + 'ยังไม่สามารถแสดงภาพกิจกรรมได้ในขณะนี้</p>';
+      sec.style.display = 'block';
+    });
 }
 
 function galleryEsc_(s) {
@@ -2463,8 +2492,8 @@ function renderGalleryCarousel() {
       + '</div>';
   }).join('');
   var navHtml = galleryItems.length > 1
-    ? '<button class="gallery-nav-btn gallery-nav-prev" onclick="galleryPrev()">‹</button>'
-      + '<button class="gallery-nav-btn gallery-nav-next" onclick="galleryNext()">›</button>'
+    ? '<button type="button" class="gallery-nav-btn gallery-nav-prev" aria-label="ภาพก่อนหน้า" onclick="galleryPrev()">‹</button>'
+      + '<button type="button" class="gallery-nav-btn gallery-nav-next" aria-label="ภาพถัดไป" onclick="galleryNext()">›</button>'
       + '<div class="gallery-dots" id="galleryDots"></div>'
     : '';
   carousel.innerHTML = slidesHtml + navHtml;
@@ -2475,7 +2504,7 @@ function renderGalleryDots() {
   var dotsEl = document.getElementById('galleryDots');
   if (!dotsEl) return;
   dotsEl.innerHTML = galleryItems.map(function(g, i) {
-    return '<button class="gallery-dot' + (i === galleryIndex ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')"></button>';
+    return '<button type="button" class="gallery-dot' + (i === galleryIndex ? ' active' : '') + '" aria-label="ไปที่ภาพที่ ' + (i + 1) + '"' + (i === galleryIndex ? ' aria-current="true"' : '') + ' onclick="galleryGoTo(' + i + ')"></button>';
   }).join('');
 }
 
@@ -2528,27 +2557,27 @@ document.addEventListener('click', function(e) {
     <div class="budget-sticky-pills">
       <div id="budgetPill1" class="budget-sticky-pill" style="background:rgba(20,184,166,0.15);border-color:#14b8a6;">
         <span class="pill-dot" style="background:#14b8a6;"></span>
-        <strong style="font-size:0.75rem;">ปรับสภาพที่อยู่อาศัย</strong>
-        <div id="pill1Stats" style="font-size:0.68rem;opacity:0.85;margin-top:0.2rem;">—</div>
-        <div id="pill1Year" style="font-size:0.65rem;opacity:0.65;margin-top:0.15rem;">ปี 2568</div>
+        <strong style="font-size:0.875rem;">ปรับสภาพที่อยู่อาศัย</strong>
+        <div id="pill1Stats" style="font-size:0.8125rem;opacity:0.9;margin-top:0.2rem;">—</div>
+        <div id="pill1Year" style="font-size:0.8125rem;opacity:0.8;margin-top:0.15rem;">สะสม</div>
       </div>
       <div id="budgetPill2" class="budget-sticky-pill" style="background:rgba(245,158,11,0.15);border-color:#f59e0b;">
         <span class="pill-dot" style="background:#f59e0b;"></span>
-        <strong style="font-size:0.75rem;">อุปกรณ์ช่วย</strong>
-        <div id="pill2Stats" style="font-size:0.68rem;opacity:0.85;margin-top:0.2rem;">—</div>
-        <div id="pill2Year" style="font-size:0.65rem;opacity:0.65;margin-top:0.15rem;">สะสม</div>
+        <strong style="font-size:0.875rem;">อุปกรณ์ช่วย</strong>
+        <div id="pill2Stats" style="font-size:0.8125rem;opacity:0.9;margin-top:0.2rem;">—</div>
+        <div id="pill2Year" style="font-size:0.8125rem;opacity:0.8;margin-top:0.15rem;">สะสม</div>
       </div>
       <div id="budgetPill3" class="budget-sticky-pill" style="background:rgba(16,185,129,0.15);border-color:#10b981;">
         <span class="pill-dot" style="background:#10b981;"></span>
-        <strong style="font-size:0.75rem;">พัฒนาเครือข่าย</strong>
-        <div id="pill3Stats" style="font-size:0.68rem;opacity:0.85;margin-top:0.2rem;">โครงการ</div>
-        <div id="pill3Year" style="font-size:0.65rem;opacity:0.65;margin-top:0.15rem;">ปี 2568</div>
+        <strong style="font-size:0.875rem;">พัฒนาเครือข่าย</strong>
+        <div id="pill3Stats" style="font-size:0.8125rem;opacity:0.9;margin-top:0.2rem;">โครงการ</div>
+        <div id="pill3Year" style="font-size:0.8125rem;opacity:0.8;margin-top:0.15rem;">สะสม</div>
       </div>
       <div id="budgetPill4" class="budget-sticky-pill" style="background:rgba(139,92,246,0.15);border-color:#8b5cf6;">
         <span class="pill-dot" style="background:#8b5cf6;"></span>
-        <strong style="font-size:0.75rem;">ศูนย์ซ่อม</strong>
-        <div id="pill4Stats" style="font-size:0.68rem;opacity:0.85;margin-top:0.2rem;">อุปกรณ์</div>
-        <div id="pill4Year" style="font-size:0.65rem;opacity:0.65;margin-top:0.15rem;">สะสม</div>
+        <strong style="font-size:0.875rem;">ศูนย์ซ่อม</strong>
+        <div id="pill4Stats" style="font-size:0.8125rem;opacity:0.9;margin-top:0.2rem;">อุปกรณ์</div>
+        <div id="pill4Year" style="font-size:0.8125rem;opacity:0.8;margin-top:0.15rem;">สะสม</div>
       </div>
     </div>
   </div>
@@ -2622,7 +2651,7 @@ document.addEventListener('click', function(e) {
 
   <!-- ── PROJECT 1 ── -->
   <div class="acc-item acc-p1" data-keywords="ปรับสภาพแวดล้อม ที่อยู่อาศัย คนพิการ ผู้สูงอายุ ผู้ป่วย ภาวะพึ่งพิง" id="accItem1">
-    <div class="acc-header" onclick="toggleAcc(1)">
+    <div class="acc-header" onclick="toggleAcc(1)" role="button" tabindex="0" aria-expanded="false" aria-controls="accBody1">
       <div class="acc-icon-wrap">🏠</div>
       <div class="acc-text">
         <span class="acc-number">โครงการที่ 1</span>
@@ -2630,7 +2659,7 @@ document.addEventListener('click', function(e) {
       </div>
       <div class="acc-mini-stats">
         <div class="acc-mini-stat">
-          <span class="acc-mini-stat-val" id="p1HeaderHouses" style="color:#14b8a6;">—</span>
+          <span class="acc-mini-stat-val" id="p1HeaderHouses" style="color:#0f766e;">—</span>
           <span class="acc-mini-stat-lbl">หลัง</span>
         </div>
         <div class="acc-mini-stat">
@@ -2691,24 +2720,24 @@ document.addEventListener('click', function(e) {
               <span class="summary-card-label">รายการทั้งหมด (ราย)</span>
             </div>
             <div class="summary-card" style="border-top:3px solid #10b981;">
-              <span class="summary-card-value" style="color:#10b981;" id="p1ModalDone">—</span>
+              <span class="summary-card-value" style="color:#047857;" id="p1ModalDone">—</span>
               <span class="summary-card-label">แล้วเสร็จ (ราย)</span>
             </div>
             <div class="summary-card" style="border-top:3px solid #f59e0b;">
-              <span class="summary-card-value" style="color:#f59e0b;" id="p1ModalPending">—</span>
+              <span class="summary-card-value" style="color:#b45309;" id="p1ModalPending">—</span>
               <span class="summary-card-label">กำลังดำเนินการ (ราย)</span>
             </div>
             <div class="summary-card" style="border-top:3px solid #059669;">
-              <span class="summary-card-value" style="color:#059669;" id="p1ModalBudget">—</span>
+              <span class="summary-card-value" style="color:#047857;" id="p1ModalBudget">—</span>
               <span class="summary-card-label">งบประมาณรวม (บาท)</span>
             </div>
             <div class="summary-card" style="border-top:3px solid #8b5cf6;">
-              <span class="summary-card-value" style="color:#8b5cf6;" id="p1ModalDistricts">—</span>
+              <span class="summary-card-value" style="color:#6d28d9;" id="p1ModalDistricts">—</span>
               <span class="summary-card-label">อำเภอ</span>
             </div>
             <div class="summary-card" style="border-top:3px solid #06b6d4;">
-              <span class="summary-card-value" style="color:#06b6d4;" id="p1ModalAvg">—</span>
-              <span class="summary-card-label">งบเฉลี่ย/หลัง</span>
+              <span class="summary-card-value" style="color:#0e7490;" id="p1ModalAvg">—</span>
+              <span class="summary-card-label">งบเฉลี่ย/หลัง (บาท)</span>
             </div>
           </div>
 
@@ -2723,36 +2752,36 @@ document.addEventListener('click', function(e) {
           <div id="tab1-dashboard" class="tab-content active">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
               <div>
-                <h6 class="section-header" style="font-size:0.78rem;">📅 งบประมาณตามปีงบประมาณ (ล้านบาท)</h6>
+                <h6 class="section-header" style="font-size:0.875rem;">📅 งบประมาณตามปีงบประมาณ (ล้านบาท)</h6>
                 <div class="chart-container" style="height:220px;padding:0.75rem;">
-                  <canvas id="p1ChartYear"></canvas>
+                  <canvas id="p1ChartYear" role="img" aria-label="กราฟงบประมาณตามปีงบประมาณ หน่วยล้านบาท"></canvas>
                 </div>
               </div>
               <div>
-                <h6 class="section-header" style="font-size:0.78rem;">📍 สัดส่วนตามอำเภอ (หลัง)</h6>
+                <h6 class="section-header" style="font-size:0.875rem;">📍 สัดส่วนตามอำเภอ (หลัง)</h6>
                 <div class="chart-container" style="height:220px;padding:0.75rem;">
-                  <canvas id="p1ChartDistrict"></canvas>
+                  <canvas id="p1ChartDistrict" role="img" aria-label="กราฟสัดส่วนจำนวนบ้านที่ปรับสภาพตามอำเภอ"></canvas>
                 </div>
               </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
               <div>
-                <h6 class="section-header" style="font-size:0.78rem;">👤 ประเภทผู้รับประโยชน์</h6>
+                <h6 class="section-header" style="font-size:0.875rem;">👤 ประเภทผู้รับประโยชน์</h6>
                 <div class="chart-container" style="height:200px;padding:0.75rem;">
-                  <canvas id="p1ChartType"></canvas>
+                  <canvas id="p1ChartType" role="img" aria-label="กราฟประเภทผู้รับประโยชน์"></canvas>
                 </div>
               </div>
               <div>
-                <h6 class="section-header" style="font-size:0.78rem;">♿ ประเภทความพิการ (ป.1–ป.7)</h6>
+                <h6 class="section-header" style="font-size:0.875rem;">♿ ประเภทความพิการ (ป.1–ป.7)</h6>
                 <div class="chart-container" style="height:200px;padding:0.75rem;">
-                  <canvas id="p1ChartDisability"></canvas>
+                  <canvas id="p1ChartDisability" role="img" aria-label="กราฟประเภทความพิการ ป.1 ถึง ป.7"></canvas>
                 </div>
               </div>
             </div>
             <div>
-              <h6 class="section-header" style="font-size:0.78rem;">🎂 การกระจายตัวตามช่วงอายุ</h6>
+              <h6 class="section-header" style="font-size:0.875rem;">🎂 การกระจายตัวตามช่วงอายุ</h6>
               <div class="chart-container" style="height:180px;padding:0.75rem;">
-                <canvas id="p1ChartAge"></canvas>
+                <canvas id="p1ChartAge" role="img" aria-label="กราฟการกระจายตัวของผู้รับประโยชน์ตามช่วงอายุ"></canvas>
               </div>
             </div>
           </div>
@@ -2850,7 +2879,7 @@ document.addEventListener('click', function(e) {
 
   <!-- ── PROJECT 2 ── -->
   <div class="acc-item acc-p2" data-keywords="ศูนย์สาธิต อุปกรณ์ คนพิการ รถเข็น walker ไม้เท้า ออกซิเจน ยืม" id="accItem2">
-    <div class="acc-header" onclick="toggleAcc(2)">
+    <div class="acc-header" onclick="toggleAcc(2)" role="button" tabindex="0" aria-expanded="false" aria-controls="accBody2">
       <div class="acc-icon-wrap">♿</div>
       <div class="acc-text">
         <span class="acc-number">โครงการที่ 2</span>
@@ -2858,7 +2887,7 @@ document.addEventListener('click', function(e) {
       </div>
       <div class="acc-mini-stats">
         <div class="acc-mini-stat">
-          <span class="acc-mini-stat-val" id="p2HeaderCount" style="color:#d97706;">—</span>
+          <span class="acc-mini-stat-val" id="p2HeaderCount" style="color:#b45309;">—</span>
           <span class="acc-mini-stat-lbl">ชิ้น</span>
         </div>
         <div class="acc-mini-stat">
@@ -2882,12 +2911,12 @@ document.addEventListener('click', function(e) {
         <div style="margin-bottom:1.25rem;">
           <h6 class="section-header" style="margin-top:0.5rem;">📈 สถิติภาพรวม</h6>
           <div class="summary-cards">
-            <div class="summary-card p2-click" style="border-top:3px solid #0f766e;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('all')"><span class="summary-card-value" style="color:#0f766e;" id="p2StatTotal">—</span><span class="summary-card-label">ชิ้นทั้งหมด</span></div>
-            <div class="summary-card p2-click" style="border-top:3px solid #10b981;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('พร้อม')"><span class="summary-card-value" style="color:#10b981;" id="p2StatReady">—</span><span class="summary-card-label">พร้อมให้บริการ</span></div>
-            <div class="summary-card p2-click" style="border-top:3px solid #f59e0b;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('ใช้งานอยู่')"><span class="summary-card-value" style="color:#f59e0b;" id="p2StatInuse">—</span><span class="summary-card-label">กำลังใช้งาน</span></div>
-            <div class="summary-card p2-click" style="border-top:3px solid #ef4444;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('ชำรุด')"><span class="summary-card-value" style="color:#ef4444;" id="p2StatBroken">—</span><span class="summary-card-label">ชำรุด</span></div>
-            <div class="summary-card p2-click" style="border-top:3px solid #8b5cf6;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('all')"><span class="summary-card-value" style="color:#8b5cf6;" id="p2StatTypes">—</span><span class="summary-card-label">ประเภทอุปกรณ์</span></div>
-            <div class="summary-card p2-click" style="border-top:3px solid #06b6d4;" title="กดเพื่อดูรายการ" onclick="switchTab2('byUnit', document.querySelectorAll('#accBody2 .tab-btn')[1]);document.getElementById('tab2-byUnit').scrollIntoView({behavior:'smooth',block:'start'})"><span class="summary-card-value" style="color:#06b6d4;" id="p2StatUnits">—</span><span class="summary-card-label">หน่วยบริการ</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #0f766e;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('all')"><span class="summary-card-value" style="color:#0f766e;" id="p2StatTotal">—</span><span class="summary-card-label">ชิ้นทั้งหมด</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #10b981;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('พร้อม')"><span class="summary-card-value" style="color:#047857;" id="p2StatReady">—</span><span class="summary-card-label">พร้อมให้บริการ</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #f59e0b;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('ใช้งานอยู่')"><span class="summary-card-value" style="color:#b45309;" id="p2StatInuse">—</span><span class="summary-card-label">กำลังใช้งาน</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #ef4444;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('ชำรุด')"><span class="summary-card-value" style="color:#b91c1c;" id="p2StatBroken">—</span><span class="summary-card-label">ชำรุด</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #8b5cf6;" title="กดเพื่อดูรายการ" onclick="p2ShowStatus('all')"><span class="summary-card-value" style="color:#6d28d9;" id="p2StatTypes">—</span><span class="summary-card-label">ประเภทอุปกรณ์</span></div>
+            <div class="summary-card p2-click" role="button" tabindex="0" style="border-top:3px solid #06b6d4;" title="กดเพื่อดูรายการ" onclick="switchTab2('byUnit', document.querySelectorAll('#accBody2 .tab-btn')[1]);document.getElementById('tab2-byUnit').scrollIntoView({behavior:'smooth',block:'start'})"><span class="summary-card-value" style="color:#0e7490;" id="p2StatUnits">—</span><span class="summary-card-label">หน่วยบริการ</span></div>
           </div>
         </div>
         <div class="tabs-container">
@@ -2995,7 +3024,7 @@ document.addEventListener('click', function(e) {
 
   <!-- ── PROJECT 3 ── -->
   <div class="acc-item acc-p3" data-keywords="พัฒนาศักยภาพ เครือข่าย อบรม บุคลากร" id="accItem3">
-    <div class="acc-header" onclick="toggleAcc(3)">
+    <div class="acc-header" onclick="toggleAcc(3)" role="button" tabindex="0" aria-expanded="false" aria-controls="accBody3">
       <div class="acc-icon-wrap">📚</div>
       <div class="acc-text">
         <span class="acc-number">โครงการที่ 3</span>
@@ -3018,16 +3047,16 @@ document.addEventListener('click', function(e) {
         <a href="print-reports.html?p=p3" class="summary-link-btn print-link-btn">🖨️ พิมพ์รายงาน / ดาวน์โหลด Excel (เลือกอำเภอ ตำบล ปีงบได้) →</a>
         <div class="alert-info">
           <span style="font-size:1.4rem;">📚</span>
-          <div><strong>โครงการนี้คืออะไร:</strong> กองทุนฯ สนับสนุนงบประมาณให้หน่วยบริการสุขภาพ (รพ.สต./รพ.) ในพื้นที่ เพื่อพัฒนาศักยภาพบุคลากรและเครือข่ายการให้บริการฟื้นฟูสมรรถภาพแก่ผู้พิการและผู้สูงอายุ — ไม่ใช่การให้บริการโดยตรงกับประชาชนแบบโครงการที่ 1 แต่เป็นการเสริมความพร้อมของหน่วยบริการในพื้นที่ <strong>สรุปข้อมูล:</strong> 30 โครงการ, 5 ปีงบประมาณ, 7 อำเภอ, 21 หน่วยบริการ</div>
+          <div><strong>โครงการนี้คืออะไร:</strong> กองทุนฯ สนับสนุนงบประมาณให้หน่วยบริการสุขภาพ (รพ.สต./รพ.) ในพื้นที่ เพื่อพัฒนาศักยภาพบุคลากรและเครือข่ายการให้บริการฟื้นฟูสมรรถภาพแก่ผู้พิการและผู้สูงอายุ — ไม่ใช่การให้บริการโดยตรงกับประชาชนแบบโครงการที่ 1 แต่เป็นการเสริมความพร้อมของหน่วยบริการในพื้นที่ <strong>สรุปข้อมูล:</strong> <span id="p3SumTotal">–</span> โครงการ, <span id="p3SumYears">–</span> ปีงบประมาณ, <span id="p3SumDistricts">–</span> อำเภอ, <span id="p3SumUnits">–</span> หน่วยบริการ</div>
         </div>
         <div style="margin-bottom:1.25rem;">
           <h6 class="section-header">📈 ตัวชี้วัดสำคัญ</h6>
           <div class="summary-cards">
-            <div class="summary-card" style="border-top:3px solid #14b8a6;"><span class="summary-card-value" style="color:#14b8a6;" id="p3ModalTotal">—</span><span class="summary-card-label">โครงการ</span></div>
-            <div class="summary-card" style="border-top:3px solid #10b981;"><span class="summary-card-value" style="color:#10b981;" id="p3ModalBudget">—</span><span class="summary-card-label">งบประมาณรวม (บาท)</span></div>
-            <div class="summary-card" style="border-top:3px solid #f59e0b;"><span class="summary-card-value" style="color:#f59e0b;" id="p3ModalYears">—</span><span class="summary-card-label">ปีงบประมาณ</span></div>
+            <div class="summary-card" style="border-top:3px solid #14b8a6;"><span class="summary-card-value" style="color:#0f766e;" id="p3ModalTotal">—</span><span class="summary-card-label">โครงการ</span></div>
+            <div class="summary-card" style="border-top:3px solid #10b981;"><span class="summary-card-value" style="color:#047857;" id="p3ModalBudget">—</span><span class="summary-card-label">งบประมาณรวม (บาท)</span></div>
+            <div class="summary-card" style="border-top:3px solid #f59e0b;"><span class="summary-card-value" style="color:#b45309;" id="p3ModalYears">—</span><span class="summary-card-label">ปีงบประมาณ</span></div>
             <div class="summary-card" style="border-top:3px solid #8b5cf6;"><span class="summary-card-value" style="color:#8b5cf6;" id="p3ModalDistricts">—</span><span class="summary-card-label">อำเภอ</span></div>
-            <div class="summary-card" style="border-top:3px solid #06b6d4;"><span class="summary-card-value" style="color:#06b6d4;" id="p3ModalUnits">—</span><span class="summary-card-label">หน่วยบริการ</span></div>
+            <div class="summary-card" style="border-top:3px solid #06b6d4;"><span class="summary-card-value" style="color:#0e7490;" id="p3ModalUnits">—</span><span class="summary-card-label">หน่วยบริการ</span></div>
             <div class="summary-card" style="border-top:3px solid #ef4444;"><span class="summary-card-value" style="color:#ef4444;" id="p3ModalDone">—</span><span class="summary-card-label">เสร็จสิ้น</span></div>
           </div>
         </div>
@@ -3039,22 +3068,22 @@ document.addEventListener('click', function(e) {
         <div id="tab3-dashboard" class="tab-content active">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
             <div>
-              <h6 class="section-header" style="font-size:0.78rem;">📅 งบประมาณตามปีงบประมาณ</h6>
-              <div class="chart-container" style="height:220px;padding:0.75rem;"><canvas id="p3ChartYear"></canvas></div>
+              <h6 class="section-header" style="font-size:0.875rem;">📅 งบประมาณตามปีงบประมาณ (ล้านบาท)</h6>
+              <div class="chart-container" style="height:220px;padding:0.75rem;"><canvas id="p3ChartYear" role="img" aria-label="กราฟงบประมาณ (ล้านบาท) และจำนวนโครงการ ตามปีงบประมาณ"></canvas></div>
             </div>
             <div>
-              <h6 class="section-header" style="font-size:0.78rem;">📍 สัดส่วนตามอำเภอ (โครงการ)</h6>
-              <div class="chart-container" style="height:220px;padding:0.75rem;"><canvas id="p3ChartDistrict"></canvas></div>
+              <h6 class="section-header" style="font-size:0.875rem;">📍 สัดส่วนตามอำเภอ (โครงการ)</h6>
+              <div class="chart-container" style="height:220px;padding:0.75rem;"><canvas id="p3ChartDistrict" role="img" aria-label="กราฟสัดส่วนจำนวนโครงการตามอำเภอ"></canvas></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
             <div>
-              <h6 class="section-header" style="font-size:0.78rem;">✅ สถานะการดำเนินโครงการ</h6>
-              <div class="chart-container" style="height:200px;padding:0.75rem;"><canvas id="p3ChartStatus"></canvas></div>
+              <h6 class="section-header" style="font-size:0.875rem;">✅ สถานะการดำเนินโครงการ</h6>
+              <div class="chart-container" style="height:200px;padding:0.75rem;"><canvas id="p3ChartStatus" role="img" aria-label="กราฟสถานะการดำเนินโครงการ"></canvas></div>
             </div>
             <div>
-              <h6 class="section-header" style="font-size:0.78rem;">🏥 Top 6 หน่วยบริการ (งบสะสม)</h6>
-              <div class="chart-container" style="height:200px;padding:0.75rem;"><canvas id="p3ChartUnits"></canvas></div>
+              <h6 class="section-header" style="font-size:0.875rem;">🏥 Top 6 หน่วยบริการ (งบสะสม)</h6>
+              <div class="chart-container" style="height:200px;padding:0.75rem;"><canvas id="p3ChartUnits" role="img" aria-label="กราฟ 6 หน่วยบริการที่ได้รับงบสะสมสูงสุด"></canvas></div>
             </div>
           </div>
         </div>
@@ -3120,7 +3149,7 @@ document.addEventListener('click', function(e) {
 
   <!-- ── PROJECT 4 ── -->
   <div class="acc-item acc-p4" data-keywords="ศูนย์ซ่อม ซ่อม ซ่อมบำรุง อุปกรณ์" id="accItem4">
-    <div class="acc-header" onclick="toggleAcc(4)">
+    <div class="acc-header" onclick="toggleAcc(4)" role="button" tabindex="0" aria-expanded="false" aria-controls="accBody4">
       <div class="acc-icon-wrap">🔧</div>
       <div class="acc-text">
         <span class="acc-number">โครงการที่ 4</span>
@@ -3164,7 +3193,7 @@ document.addEventListener('click', function(e) {
               <div class="summary-card"><span class="summary-card-value" id="p4StatCategories">—</span><span class="summary-card-label">กลุ่มอุปกรณ์</span></div>
               <div class="summary-card"><span class="summary-card-value" id="p4StatDistricts">—</span><span class="summary-card-label">อำเภอ</span></div>
               <div class="summary-card"><span class="summary-card-value" id="p4StatYears">—</span><span class="summary-card-label">ปีงบประมาณ</span></div>
-              <div class="summary-card"><span class="summary-card-value" id="p4TotalBudget">—</span><span class="summary-card-label">งบประมาณรวม</span></div>
+              <div class="summary-card"><span class="summary-card-value" id="p4TotalBudget">—</span><span class="summary-card-label">งบประมาณรวม (บาท)</span></div>
             </div>
           </div>
           <div class="p4-dash-grid">
@@ -3172,31 +3201,31 @@ document.addEventListener('click', function(e) {
             <div class="p4-chart-card">
               <p class="p4-chart-card-title">📅 งบประมาณตามปีงบประมาณ</p>
               <p class="p4-chart-card-sub">งบประมาณรวม (แท่ง, ล้านบาท) และจำนวนโครงการ (เส้น) จำแนกตามปี</p>
-              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartBudget"></canvas></div>
+              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartBudget" role="img" aria-label="กราฟงบประมาณรวม (ล้านบาท) และจำนวนโครงการ ตามปีงบประมาณ"></canvas></div>
             </div>
             <!-- B: Status Donut — filtered equipment rows -->
             <div class="p4-chart-card">
               <p class="p4-chart-card-title">📦 สถานะการใช้งานอุปกรณ์</p>
               <p class="p4-chart-card-sub">จัดซื้อ / เบิกจ่าย / คงเหลือสะสมรวมทุกปี — กรองตามอำเภอ / หน่วยงาน / กลุ่มอุปกรณ์ (ไม่ขึ้นกับปีที่เลือก)</p>
-              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartStatus"></canvas></div>
+              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartStatus" role="img" aria-label="กราฟสถานะการใช้งานอุปกรณ์"></canvas></div>
             </div>
             <!-- C: District Horizontal Bar — filtered equipment rows -->
             <div class="p4-chart-card">
               <p class="p4-chart-card-title">📍 จำนวนรายการอุปกรณ์ตามอำเภอ</p>
               <p class="p4-chart-card-sub">จำนวนรายการอุปกรณ์ต่ออำเภอ (นับแต่ละรายการไม่ซ้ำตามปี) ตามข้อมูลที่เลือก</p>
-              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartDistrict"></canvas></div>
+              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartDistrict" role="img" aria-label="กราฟจำนวนรายการอุปกรณ์ตามอำเภอ"></canvas></div>
             </div>
             <!-- D: Units Horizontal Bar — filtered equipment rows -->
             <div class="p4-chart-card">
               <p class="p4-chart-card-title">🏥 หน่วยบริการที่มีรายการอุปกรณ์มากที่สุด</p>
               <p class="p4-chart-card-sub">Top 8 หน่วยบริการ / ศูนย์ซ่อม ตามจำนวนรายการอุปกรณ์ (ไม่ซ้ำตามปี) ตามข้อมูลที่เลือก</p>
-              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartUnits"></canvas></div>
+              <div class="p4-chart-wrap" style="height:200px;"><canvas id="p4ChartUnits" role="img" aria-label="กราฟหน่วยบริการที่มีรายการอุปกรณ์มากที่สุด 8 อันดับ"></canvas></div>
             </div>
             <!-- E: Category Horizontal Bar — filtered equipment rows (full width) -->
             <div class="p4-chart-card" style="grid-column:1/-1;">
               <p class="p4-chart-card-title">🔧 กลุ่มอุปกรณ์ที่พบมากที่สุด</p>
               <p class="p4-chart-card-sub">Top 10 กลุ่มอุปกรณ์ ตามจำนวนรายการอุปกรณ์ในข้อมูลที่เลือก</p>
-              <div class="p4-chart-wrap" style="height:240px;"><canvas id="p4ChartCategory"></canvas></div>
+              <div class="p4-chart-wrap" style="height:240px;"><canvas id="p4ChartCategory" role="img" aria-label="กราฟกลุ่มอุปกรณ์ที่พบมากที่สุด 10 อันดับ"></canvas></div>
             </div>
           </div>
         </div>
@@ -3397,1397 +3426,6 @@ document.addEventListener('click', function(e) {
 function safeInt(val) {
   return Number(val) || 0;
 }
-
-// Project data with cleaned numeric values
-var projectData = {
-  "equipment": [
-    {
-      "id": "Equip_01",
-      "name": "เครื่องช่วยเดินชนิด_4_ขา_(walker)"
-    },
-    {
-      "id": "Equip_02",
-      "name": "เครื่องช่วยเดินชนิด_4_ขา_(walker)_แบบพับได้"
-    },
-    {
-      "id": "Equip_03",
-      "name": "เครื่องดูดเสมหะ_(suction)"
-    },
-    {
-      "id": "Equip_04",
-      "name": "เครื่องผลิตออกซิเจน_ขนาด_5_ลิตร"
-    },
-    {
-      "id": "Equip_05",
-      "name": "เครื่องผลิตออกซิเจน_ขนาด_10_ลิตร"
-    },
-    {
-      "id": "Equip_06",
-      "name": "เตียงผู้ป่วยเฟาว์เล่อร์แบบ_3_ไก_(แบบ_ก)"
-    },
-    {
-      "id": "Equip_07",
-      "name": "เตียงผู้ป่วยเฟาว์เล่อร์แบบ_2_ไก_(แบบ_ข)"
-    },
-    {
-      "id": "Equip_08",
-      "name": "เตียงผู้ป่วยสามไกร์ราวปีกนกพร้อมเบาะและเสาน้ำเกลือ"
-    },
-    {
-      "id": "Equip_09",
-      "name": "เตียงผู้ป่วยสามไกร์ราวสไลด์พร้อมเบาะและเสาน้ำเกลือ"
-    },
-    {
-      "id": "Equip_10",
-      "name": "เตียงฝึกยืนสำหรับเด็ก"
-    },
-    {
-      "id": "Equip_11",
-      "name": "เตียงฝึกยืนสำหรับผู้ใหญ่"
-    },
-    {
-      "id": "Equip_12",
-      "name": "เตียงผู้ป่วยปรับด้วยไฟฟ้า"
-    },
-    {
-      "id": "Equip_13",
-      "name": "ที่นอนลมแบบรังผึ้ง"
-    },
-    {
-      "id": "Equip_14",
-      "name": "ที่นอนลมแบบลอน_(ใหญ่)"
-    },
-    {
-      "id": "Equip_15",
-      "name": "ที่นั่งสำหรับถ่ายและอาบน้ำได้"
-    },
-    {
-      "id": "Equip_16",
-      "name": "เบาะรองนั่งป้องกันแผลกดทับ"
-    },
-    {
-      "id": "Equip_17",
-      "name": "เบาะรองนั่ั่งสำหรับคนพิการ"
-    },
-    {
-      "id": "Equip_18",
-      "name": "แผ่งรองตัวสำหรับผู้ป่วยอัมพาตหรือที่นอนลม"
-    },
-    {
-      "id": "Equip_19",
-      "name": "ไม้ค้ำยันรักแร้แบบไม้"
-    },
-    {
-      "id": "Equip_20",
-      "name": "ไม้ค้ำยันรักแร้แบบอลูมิเนียม"
-    },
-    {
-      "id": "Equip_21",
-      "name": "ไม้เท้า_1_ปุ่ม"
-    },
-    {
-      "id": "Equip_22",
-      "name": "ไม้เท้าสำหรับคนตาบอดพับได้"
-    },
-    {
-      "id": "Equip_23",
-      "name": "ไม้เท้าอลูมิเนียมแบบสามขา"
-    },
-    {
-      "id": "Equip_24",
-      "name": "รถเข็นนั่งปรับเอนได้"
-    },
-    {
-      "id": "Equip_25",
-      "name": "รถเข็นแบบชนิดเบา"
-    },
-    {
-      "id": "Equip_26",
-      "name": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับไม่ได้"
-    },
-    {
-      "id": "Equip_27",
-      "name": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับให้เหมาะสมกับความพิการได้"
-    },
-    {
-      "id": "Equip_28",
-      "name": "รถสามล้อโยกมาตรฐานสำหรับคนพิการ"
-    },
-    {
-      "id": "Equip_29",
-      "name": "พุชอัพบ็อก_(push_up_box)"
-    }
-  ],
-  "service_units": [
-    {
-      "id": "workplace_01",
-      "type": "โรงพยาบาล",
-      "name": "รพ.ระยอง",
-      "tambon": "ท่าประดู่",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/x7ypYXDBCfHKyqUm8",
-      "phone": "038611104"
-    },
-    {
-      "id": "workplace_02",
-      "type": "โรงพยาบาล",
-      "name": "รพ.เฉลิมพระเกียรติฯ",
-      "tambon": "ห้วยโป่ง",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/FwZBL9JLZx3am5es8",
-      "phone": "038684444"
-    },
-    {
-      "id": "workplace_03",
-      "type": "สสอ.",
-      "name": "สสอ.เมืองระยอง",
-      "tambon": "เนินพระ",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/PtQ8f3tvGSG9rJjYA",
-      "phone": "038614435"
-    },
-    {
-      "id": "workplace_04",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.กะเฉด",
-      "tambon": "มาบข่า",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/scSrzCWTTkBhvGpV9",
-      "phone": "038634222"
-    },
-    {
-      "id": "workplace_05",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.แกลง",
-      "tambon": "แกลง",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/verN7HsCeySiZ3faA",
-      "phone": "038648588"
-    },
-    {
-      "id": "workplace_06",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.คลองบางไผ่",
-      "tambon": "สำนักท้อน",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/H7iiJYeoTkRXnH2m6",
-      "phone": ""
-    },
-    {
-      "id": "workplace_07",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.ก้นหนอง",
-      "tambon": "บ้านแลง",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/7nVEntNKHYvVV9vp8",
-      "phone": "038626275"
-    },
-    {
-      "id": "workplace_08",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านยายจั่น",
-      "tambon": "สำนักทอง",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/SQMfH9MwNhP9Qm4z7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_09",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.เพ",
-      "tambon": "เพ",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/z3iCVyfTLEJD7f1t8",
-      "phone": "038652613"
-    },
-    {
-      "id": "workplace_10",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเกาะเสม็ด",
-      "tambon": "เพ",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/RKzc8of4Nk99vjEv7",
-      "phone": "038644123"
-    },
-    {
-      "id": "workplace_11",
-      "type": "อื่นๆ",
-      "name": "ศูนย์บริการสาธารณสุข_ทน.ระยอง",
-      "tambon": "ท่าประดู่",
-      "district": "เมืองระยอง",
-      "map_link": "https://maps.app.goo.gl/EQr4U3K9r1Qe6TH39",
-      "phone": "038610124"
-    },
-    {
-      "id": "workplace_12",
-      "type": "โรงพยาบาล",
-      "name": "รพ.นิคมพัฒนา",
-      "tambon": "มะขามคู่",
-      "district": "นิคมพัฒนา",
-      "map_link": "https://maps.app.goo.gl/ERYrvujia4nK2wgD8",
-      "phone": "038038050"
-    },
-    {
-      "id": "workplace_13",
-      "type": "สสอ.",
-      "name": "สสอ.นิคมพัฒนา",
-      "tambon": "นิคมพัฒนา",
-      "district": "นิคมพัฒนา",
-      "map_link": "https://maps.app.goo.gl/5NKEDpWrN89q66Ca8",
-      "phone": "038636827"
-    },
-    {
-      "id": "workplace_14",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านกระเฉท",
-      "tambon": "มาบข่า",
-      "district": "นิคมพัฒนา",
-      "map_link": "https://maps.app.goo.gl/A2MjCJzWPmWBJT8FA",
-      "phone": "038637917"
-    },
-    {
-      "id": "workplace_15",
-      "type": "โรงพยาบาล",
-      "name": "รพ.บ้านฉาง",
-      "tambon": "พลา",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/iWzbo3darsCvDLTu6",
-      "phone": "038603838"
-    },
-    {
-      "id": "workplace_16",
-      "type": "สสอ.",
-      "name": "สสอ.บ้านฉาง",
-      "tambon": "พลา",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/VXphNcYcm546hPsH6",
-      "phone": "038601142"
-    },
-    {
-      "id": "workplace_17",
-      "type": "อื่นๆ",
-      "name": "ศูนย์บริการสาธารณสุข_อบต.สำนักท้อน",
-      "tambon": "สำนักท้อน",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/FJV1A1td9mgwyHz98",
-      "phone": ""
-    },
-    {
-      "id": "workplace_18",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านสระแก้ว",
-      "tambon": "สำนักท้อน",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/KbM7pXct14uTN1CXA",
-      "phone": "038030484"
-    },
-    {
-      "id": "workplace_19",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.สำนักท้อน",
-      "tambon": "สำนักท้อน",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/9KbRYLw4q2EBT1as7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_20",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านยายร้า",
-      "tambon": "บ้านฉาง",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/74mRZT5duNgwf9DKA",
-      "phone": "038696088"
-    },
-    {
-      "id": "workplace_21",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาครอก",
-      "tambon": "สำนักท้อน",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/TxRkjmTQFCj28BEm7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_22",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านหนองน้ำเย็น",
-      "tambon": "สำนักท้อน",
-      "district": "บ้านฉาง",
-      "map_link": "https://maps.app.goo.gl/AwmWyPd54Mnw5LXV9",
-      "phone": "038030625"
-    },
-    {
-      "id": "workplace_23",
-      "type": "โรงพยาบาล",
-      "name": "รพ.เขาชะเมาฯ",
-      "tambon": "ห้วยทับมอญ",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/wyGPZvBQ5kK9vvwu8",
-      "phone": "038996022"
-    },
-    {
-      "id": "workplace_24",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านชำฆ้อ",
-      "tambon": "ชำฆ้อ",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/DsnxC75VDZH8eZ8a8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_25",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.แสงส่องหล้า 2",
-      "tambon": "ห้วยทับมอญ",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/hR64pRUnMbYV85an8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_26",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาน้อย",
-      "tambon": "เขาน้อย",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/DByjxN3xe9dWXLN69",
-      "phone": ""
-    },
-    {
-      "id": "workplace_27",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านสามแยกน้ำเป็น",
-      "tambon": "น้ำเป็น",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/RGo3A37vmM5jWP4e8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_28",
-      "type": "อื่นๆ",
-      "name": "สถานีอนามัยเฉลิมพระเกียรติ_60_พรรษา_นวมินทราชินี_บ้านน้ำใส",
-      "tambon": "น้ำเป็น",
-      "district": "เขาชะเมา",
-      "map_link": "https://maps.app.goo.gl/GoAzRpfHDdAAHxoQ7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_29",
-      "type": "โรงพยาบาล",
-      "name": "รพ.แกลง",
-      "tambon": "ทางเกวียน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/fRVTxr61x6wnokCz9",
-      "phone": "038677534"
-    },
-    {
-      "id": "workplace_30",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.กองดิน",
-      "tambon": "กองดิน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/WWR19UJGUcXz584Z6",
-      "phone": "038806363"
-    },
-    {
-      "id": "workplace_31",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านนา",
-      "tambon": "บ้านนา",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/6QCjy1vssFvYbbrv9",
-      "phone": "0870565795"
-    },
-    {
-      "id": "workplace_32",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.กร่ำ",
-      "tambon": "กร่ำ",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/sfa7dzMcubg4wXps5",
-      "phone": ""
-    },
-    {
-      "id": "workplace_33",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านสองพี่น้อง",
-      "tambon": "ห้วยยาง",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/2jF8pYyoGBwU86PUA",
-      "phone": "032787446"
-    },
-    {
-      "id": "workplace_34",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านวัดบุนนาค",
-      "tambon": "ชากโดน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/ZRNRW7pXZc9YR7i86",
-      "phone": ""
-    },
-    {
-      "id": "workplace_35",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเนินหย่อง",
-      "tambon": "วังหว้า",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/UgZs1chtazyZCCMT9",
-      "phone": "038944550"
-    },
-    {
-      "id": "workplace_36",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านโพธิฐาน",
-      "tambon": "ทุ่งควายกิน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/KYxUmQqJyJc8YEe3A",
-      "phone": "038669432"
-    },
-    {
-      "id": "workplace_37",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาดิน",
-      "tambon": "ทุ่งควายกิน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/vFzU5ofCdGgwA4ki9",
-      "phone": ""
-    },
-    {
-      "id": "workplace_38",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านชำสมอ",
-      "tambon": "กองดิน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/PH7xZoP3v7Lcw5v88",
-      "phone": "038668936"
-    },
-    {
-      "id": "workplace_39",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.วังหว้า",
-      "tambon": "วังหว้า",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/XUJb6xHok19exwR97",
-      "phone": "038671911"
-    },
-    {
-      "id": "workplace_40",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านคลองคา",
-      "tambon": "ห้วยยาง",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/GLnznSBepT6K5nkE8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_41",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านถนนกะเพรา",
-      "tambon": "เนินฆ้อ",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/eUxs8GfpXqkQFYdG8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_42",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.ชากพง",
-      "tambon": "ชากพง",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/d11RmAUEqJf3GN276",
-      "phone": "038638459"
-    },
-    {
-      "id": "workplace_43",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านจำรุง",
-      "tambon": "เนินฆ้อ",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/qm5u7vNLW8S1hsjL7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_44",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.กระแสบน",
-      "tambon": "กระแสบน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/gqDWu8YQWZdWtna77",
-      "phone": "038992120"
-    },
-    {
-      "id": "workplace_45",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.หนองแพงพวย",
-      "tambon": "เนินฆ้อ",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/XNkZuq4b4LgMaM4s8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_46",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.พังราด",
-      "tambon": "พังราด",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/6iYaqhiugweBzwPx6",
-      "phone": ""
-    },
-    {
-      "id": "workplace_47",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาหินแท่น",
-      "tambon": "ทางเกวียน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/UUsfW2fNbrdFvAgg9",
-      "phone": "0892404288"
-    },
-    {
-      "id": "workplace_48",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.เต้าปูนหาย",
-      "tambon": "ห้วยยาง",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/VfAnSNSXo8tHoCZk8",
-      "phone": ""
-    },
-    {
-      "id": "workplace_49",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.สองสลึง",
-      "tambon": "สองสลึง",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/GS2ME57McUhYzcGH7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_50",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.คลองป่าไม้",
-      "tambon": "กระแสบน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/wFQQdcgVvCoZRz5t5",
-      "phone": "038017506"
-    },
-    {
-      "id": "workplace_51",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.คลองปูน",
-      "tambon": "คลองปูน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/vxmQJ1nwTtoyzKf27",
-      "phone": ""
-    },
-    {
-      "id": "workplace_52",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.ปากน้ำกระแส",
-      "tambon": "ปากน้ำกระแส",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/DpjZ4a6udtxKSJBK9",
-      "phone": ""
-    },
-    {
-      "id": "workplace_53",
-      "type": "อื่นๆ",
-      "name": "ศูนย์บริการสาธารณสุข_ทต.เมืองแกลง",
-      "tambon": "ทางเกวียน",
-      "district": "แกลง",
-      "map_link": "https://maps.app.goo.gl/pk16aW7TiFAtfKyG7",
-      "phone": "038672654"
-    },
-    {
-      "id": "workplace_54",
-      "type": "โรงพยาบาล",
-      "name": "รพ.วังจันทร์",
-      "tambon": "ชุมแสง",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/UAQuNZ5AXbKFnuGk7",
-      "phone": "038666174"
-    },
-    {
-      "id": "workplace_55",
-      "type": "สสอ.",
-      "name": "สสอ.วังจันทร์",
-      "tambon": "ชุมแสง",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/2FxFmZaafnvhVotj7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_56",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านคลองเขต",
-      "tambon": "ป่ายุบใน",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/rZSC3fBnKPeNe39T6",
-      "phone": "038015158"
-    },
-    {
-      "id": "workplace_57",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านวังจันทร์",
-      "tambon": "ป่ายุบใน",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/CmRnWV9Wsr41vQMr9",
-      "phone": "038626053"
-    },
-    {
-      "id": "workplace_58",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาตาอิ๋น",
-      "tambon": "คลองกิ่ว",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/sVhe4wA7wsyJENsaA",
-      "phone": "038666642"
-    },
-    {
-      "id": "workplace_59",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านเขาสิงห์โต",
-      "tambon": "ป่ายุบใน",
-      "district": "วังจันทร์",
-      "map_link": "https://maps.app.goo.gl/Wmi4q8HSt1EGuigK6",
-      "phone": ""
-    },
-    {
-      "id": "workplace_60",
-      "type": "โรงพยาบาล",
-      "name": "รพ.บ้านค่าย",
-      "tambon": "หนองละลอก",
-      "district": "บ้านค่าย",
-      "map_link": "https://maps.app.goo.gl/YkT5XqFz59adb8EaA",
-      "phone": "038641005"
-    },
-    {
-      "id": "workplace_61",
-      "type": "สสอ.",
-      "name": "สสอ.บ้านค่าย",
-      "tambon": "บ้านค่าย",
-      "district": "บ้านค่าย",
-      "map_link": "https://maps.app.goo.gl/xvyd77gaoNtP1shr9",
-      "phone": ""
-    },
-    {
-      "id": "workplace_62",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.หนองสะพาน",
-      "tambon": "หนองตะพาน",
-      "district": "บ้านค่าย",
-      "map_link": "https://maps.app.goo.gl/fCpmQMsHtSBVXwPw5",
-      "phone": "038025232"
-    },
-    {
-      "id": "workplace_63",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.เนินสว่าง",
-      "tambon": "เนินสว่าง",
-      "district": "บ้านค่าย",
-      "map_link": "https://maps.app.goo.gl/i2sRkGnjadua8Q8K9",
-      "phone": "038018010"
-    },
-    {
-      "id": "workplace_64",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านหนองพะวา",
-      "tambon": "บางบุตร",
-      "district": "บ้านค่าย",
-      "map_link": "https://maps.app.goo.gl/u3XuBGruCd7vEsQA7",
-      "phone": ""
-    },
-    {
-      "id": "workplace_65",
-      "type": "โรงพยาบาล",
-      "name": "รพ.ปลวกแดง",
-      "tambon": "ปลวกแดง",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/o9SKoSzyD1MKh7rv9",
-      "phone": "033650413"
-    },
-    {
-      "id": "workplace_66",
-      "type": "สสอ.",
-      "name": "สสอ.ปลวกแดง",
-      "tambon": "ปลวกแดง",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/edjh9mBkvHYV5QDHA",
-      "phone": "038659069"
-    },
-    {
-      "id": "workplace_67",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านหนองค้างคาว",
-      "tambon": "ตาสิทธิ์",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/jrRuXP7ZAyJL5wit5",
-      "phone": "0838586253"
-    },
-    {
-      "id": "workplace_68",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านมาบยางพร",
-      "tambon": "มาบยางพร",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/cgS1iAtkCgucaQTv8",
-      "phone": "038891599"
-    },
-    {
-      "id": "workplace_69",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านหนองไร่",
-      "tambon": "หนองไร่",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/jM3Xx7aZGXf8jqud9",
-      "phone": "0892493434"
-    },
-    {
-      "id": "workplace_70",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.คลองน้ำแดง",
-      "tambon": "หนองไร่",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/bQZVgBqjvCRpn9566",
-      "phone": "0871496499"
-    },
-    {
-      "id": "workplace_71",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านปากแพรก",
-      "tambon": "ละหาร",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/728bjT99fKdAiPtQ6",
-      "phone": "038961237"
-    },
-    {
-      "id": "workplace_72",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บึงตาต้า",
-      "tambon": "หนองไร่",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/si9GUkXkAf3ijUC99",
-      "phone": ""
-    },
-    {
-      "id": "workplace_73",
-      "type": "รพ.สต.",
-      "name": "รพ.สต.บ้านห้วยปราบ",
-      "tambon": "มาบยางพร",
-      "district": "ปลวกแดง",
-      "map_link": "https://maps.app.goo.gl/ckWcoTHTihqX4yeTA",
-      "phone": ""
-    }
-  ],
-  "inventory_by_year": {
-    "2564": [
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "ไม้เท้าอลูมิเนียมแบบสามขา",
-        "total": 16,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 16
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับให้เหมาะสมกับความพิการได้",
-        "total": 47,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 47
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เบาะรองนั่งสำหรับคนพิการ",
-        "total": 3,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 3
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "แผ่นรองตัวสำหรับผู้ป่วยอัมพาตหรือที่นอนลม",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เตียงฝึกยืนสำหรับเด็ก",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "รถเข็นแบบชนิดเบา",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "รถเข็นนั่งปรับเอนได้",
-        "total": 21,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 21
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "ที่นอนลมแบบลอน_(ใหญ่)",
-        "total": 24,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 24
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "ที่นอนลมแบบรังผึ้ง",
-        "total": 4,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 4
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เบาะรองนั่งป้องกันแผลกดทับ",
-        "total": 48,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 48
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "ที่นั่งสำหรับถ่ายและอาบน้ำได้",
-        "total": 6,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 6
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เครื่องผลิตออกซิเจน_ขนาด_5_ลิตร",
-        "total": 7,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 7
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เครื่องผลิตออกซิเจน_ขนาด_10_ลิตร",
-        "total": 2,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 2
-      },
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "เครื่องดูดเสมหะ_(SUCTION)",
-        "total": 8,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 8
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับให้เหมาะสมกับความพิการได้",
-        "total": 60,
-        "damaged": 2,
-        "available": 0,
-        "borrowed": 58
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "รถเข็นนั่งปรับเอนได้",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "ที่นอนลมแบบลอน_(ใหญ่)",
-        "total": 42,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 42
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เครื่องผลิตออกซิเจน_ขนาด_10_ลิตร",
-        "total": 22,
-        "damaged": 12,
-        "available": 0,
-        "borrowed": 7
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เครื่องดูดเสมหะ_(SUCTION)",
-        "total": 20,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 17
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เตียงผู้ป่วยเฟาว์เล่อร์แบบ_3_ไก_(แบบ_ก)",
-        "total": 57,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 57
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "ไม้เท้าสำหรับคนตาบอดพับได้",
-        "total": 4,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 4
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "ไม้ค้ำยันรักแร้แบบไม้",
-        "total": 13,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 13
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "เบาะรองนั่งสำหรับคนพิการ",
-        "total": 13,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 12
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "รถสามล้อโยกมาตรฐานสำหรับคนพิการ",
-        "total": 3,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 2
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "แผ่นรองตัวสำหรับผู้ป่วยอัมพาตหรือที่นอนลม",
-        "total": 9,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 6
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "รถเข็นแบบชนิดเบา",
-        "total": 12,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 12
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "รถเข็นนั่งปรับเอนได้",
-        "total": 2,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "ที่นอนลมแบบลอน_(ใหญ่)",
-        "total": 17,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 14
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "ที่นอนลมแบบรังผึ้ง",
-        "total": 37,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 26
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "เบาะรองนั่งป้องกันแผลกดทับ",
-        "total": 10,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 9
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "ที่นั่งสำหรับถ่ายและอาบน้ำได้",
-        "total": 23,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 18
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "Push_up_box",
-        "total": 3,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 3
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "เครื่องผลิตออกซิเจน_ขนาด_10_ลิตร",
-        "total": 28,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 16
-      }
-    ],
-    "2566": [
-      {
-        "unit": "รพ.ระยอง",
-        "equipment": "ไม้เท้าสำหรับคนตาบอดพับได้",
-        "total": 10,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 10
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "ไม้เท้าอลูมิเนียมแบบสามขา",
-        "total": 101,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 61
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เตียงฝึกยืนสำหรับเด็ก",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 0
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เครื่องช่วยเดินชนิด_4_ขา_(WALKER)",
-        "total": 89,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 59
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "เครื่องผลิตออกซิเจน_ขนาด_5_ลิตร",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      }
-    ],
-    "2565": [
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "ไม้ค้ำยันรักแร้แบบอลูมิเนียม",
-        "total": 84,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 44
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "Push_up_box",
-        "total": 6,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 6
-      }
-    ],
-    "2568": [
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับไม่ได้",
-        "total": 21,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 0
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "ที่นอนลมแบบรังผึ้ง",
-        "total": 1,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 0
-      },
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "เตียงผู้ป่วยสามไกร์ราวสไลด์พร้อมเบาะและเสาน้ำเกลือ",
-        "total": 12,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 0
-      }
-    ],
-    "2567": [
-      {
-        "unit": "รพ.บ้านฉาง",
-        "equipment": "ที่นั่งสำหรับถ่ายและอาบน้ำได้",
-        "total": 5,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 1
-      },
-      {
-        "unit": "รพ.แกลง",
-        "equipment": "รถนั่งคนพิการชนิดพับได้ทำด้วยโลหะแบบปรับให้เหมาะสมกับความพิการได้",
-        "total": 8,
-        "damaged": 0,
-        "available": 0,
-        "borrowed": 8
-      }
-    ]
-  },
-  "district_budgets_by_year": {
-    "2564": {
-      "เมืองระยอง": 1337300.0,
-      "นิคม": 165750.0,
-      "บ้านฉาง": 1453000.0,
-      "เขาชะเมา": 467700.0,
-      "แกลง": 1168900.0,
-      "วังจันทร์": 321100.0
-    },
-    "2566": {
-      "เมืองระยอง": 948280.0,
-      "บ้านฉาง": 1498700.0,
-      "เขาชะเมา": 467700.0,
-      "แกลง": 943000.0,
-      "วังจันทร์": 196550.0,
-      "บ้านค่าย": 500000.0,
-      "ปลวกแดง": 426900.0
-    },
-    "2567": {
-      "เมืองระยอง": 1326500.0,
-      "นิคม": 1540700.0,
-      "บ้านฉาง": 1861240.0,
-      "แกลง": 2615500.0,
-      "วังจันทร์": 905100.0,
-      "บ้านค่าย": 585400.0,
-      "ปลวกแดง": 1006800.0
-    },
-    "2568": {
-      "เมืองระยอง": 1013870.0,
-      "นิคม": 597900.0,
-      "บ้านฉาง": 1427500.0,
-      "เขาชะเมา": 483650.0,
-      "แกลง": 1994200.0,
-      "วังจันทร์": 692660.0,
-      "บ้านค่าย": 279940.0,
-      "ปลวกแดง": 553240.0
-    },
-    "2565": {
-      "นิคม": 498500.0,
-      "บ้านฉาง": 348850.0,
-      "วังจันทร์": 385100.0,
-      "บ้านค่าย": 208280.0
-    }
-  },
-  "unit_budgets": [
-    {
-      "unit": "รพ.ระยอง",
-      "district": "เมืองระยอง",
-      "y2564": 1263800,
-      "y2565": 0,
-      "y2566": 398600,
-      "y2567": 500000,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.เฉลิมพระเกียรติฯ",
-      "district": "เมืองระยอง",
-      "y2564": 73500,
-      "y2565": 0,
-      "y2566": 499680,
-      "y2567": 0,
-      "y2568": 0
-    },
-    {
-      "unit": "สสอ.เมืองระยอง",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 482400,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.สต.กะเฉด_(ครั้งที่_1)",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 50000,
-      "y2567": 99500,
-      "y2568": 91600
-    },
-    {
-      "unit": "รพ.สต.กะเฉด_(ครั้งที่_2)",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 0,
-      "y2568": 76970
-    },
-    {
-      "unit": "รพ.สต.แกลง",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 94900,
-      "y2568": 99400
-    },
-    {
-      "unit": "รพ.สต.คลองบางไผ่",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 50800,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.สต.ก้นหนอง",
-      "district": "เมืองระยอง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 98900,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.นิคมพัฒนา",
-      "district": "นิคม",
-      "y2564": 165750,
-      "y2565": 498500,
-      "y2566": 0,
-      "y2567": 499100,
-      "y2568": 498600
-    },
-    {
-      "unit": "สสอ.นิคมพัฒนา_(ครั้งที่_1)",
-      "district": "นิคม",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 494900,
-      "y2568": 0
-    },
-    {
-      "unit": "สสอ.นิคมพัฒนา_(ครั้ั้งที่_2)",
-      "district": "นิคม",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 450700,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.สต.บ้านกระเฉท",
-      "district": "นิคม",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 96000,
-      "y2568": 99300
-    },
-    {
-      "unit": "รพ.บ้านฉาง_(ครั้งที่_1)",
-      "district": "บ้านฉาง",
-      "y2564": 1453000,
-      "y2565": 348850,
-      "y2566": 499700,
-      "y2567": 499600,
-      "y2568": 500000
-    },
-    {
-      "unit": "รพ.บ้านฉาง_(ครั้ั้งที่_2)",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 499600,
-      "y2567": 0,
-      "y2568": 0
-    },
-    {
-      "unit": "สสอ.บ้านฉาง_(ครั้งที่_1)",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 499400,
-      "y2567": 491400,
-      "y2568": 490500
-    },
-    {
-      "unit": "สสอ.บ้านฉาง_(ครั้ั้งที่_2)",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 479400,
-      "y2568": 0
-    },
-    {
-      "unit": "ศูนย์บริการสาธารณสุข_อบต.สำนักท้อน",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 390840,
-      "y2568": 0
-    },
-    {
-      "unit": "รพ.สต.บ้านสระแก้ว",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 0,
-      "y2568": 83300
-    },
-    {
-      "unit": "รพ.สต.สำนักท้อน",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 0,
-      "y2568": 97600
-    },
-    {
-      "unit": "รพ.สต.บ้านยายร้า",
-      "district": "บ้านฉาง",
-      "y2564": 0,
-      "y2565": 0,
-      "y2566": 0,
-      "y2567": 0,
-      "y2568": 99200
-    }
-  ],
-  "available_years": [
-    "2564",
-    "2565",
-    "2566",
-    "2567",
-    "2568"
-  ],
-  "summary": {
-    "total_units": 73,
-    "total_equipment_types": 29,
-    "total_districts": 8
-  }
-};
 
 // Project 4 data
 // Emergency fallback only, used if device-repair/data/dashboard_data.json
@@ -7312,6 +5950,14 @@ function loadP3DataLive_(retriesLeft) {
 }
 
 var p3Records=[];
+// fiscal-year sort: numeric years ascending, anything non-numeric at the end
+function p3YearCmp(a,b){
+  var x=Number(a),y=Number(b),xn=isNaN(x),yn=isNaN(y);
+  if(xn&&yn)return String(a).localeCompare(String(b),'th');
+  if(xn)return 1;
+  if(yn)return -1;
+  return x-y;
+}
 
 var p3Charts={};
 var p3CurrentPage=1;
@@ -7330,7 +5976,9 @@ function initP3(){
   if(window.p3Initialized)return;
   window.p3Initialized=true;
 
-  var years=[2565,2566,2567,2568,2569];
+  // fiscal years present in the data (was hardcoded 2565–2569)
+  var years=Object.keys(p3Records.reduce(function(m,r){ if(r.y) m[r.y]=true; return m; },{}))
+    .sort(p3YearCmp);
   var ysel=document.getElementById("p3YearFilter");
   if(ysel)years.forEach(function(y){
     var o=document.createElement("option");o.value=y;o.textContent="ปีงบ "+y;ysel.appendChild(o);
@@ -7360,6 +6008,11 @@ function initP3(){
   setEl('p3ModalDistricts', districts.length);
   setEl('p3ModalUnits',     Object.keys(unitSet).length);
   setEl('p3ModalDone',      doneCount);
+  // "สรุปข้อมูล" sentence in the intro box — same live counts (was hardcoded)
+  setEl('p3SumTotal',     p3Records.length);
+  setEl('p3SumYears',     Object.keys(yearSet).length);
+  setEl('p3SumDistricts', districts.length);
+  setEl('p3SumUnits',     Object.keys(unitSet).length);
 
   buildP3DistrictTable();
   loadP3List();
@@ -7381,9 +6034,18 @@ function renderP3YearChart(){
   destroyP3Chart("year");
   var ctx=document.getElementById("p3ChartYear");
   if(!ctx)return;
-  var years=["2565","2566","2567","2568","2569"];
-  var budgets=[0.091,0.697,0.777,0.259,0.096];
-  var counts=[1,9,10,8,2];
+  // per fiscal year, computed from p3Records (was hardcoded)
+  var byYear={};
+  p3Records.forEach(function(r){
+    if(!r.y)return;
+    var k=String(r.y);
+    if(!byYear[k])byYear[k]={c:0,b:0};
+    byYear[k].c++;
+    byYear[k].b+=Number(r.b)||0;
+  });
+  var years=Object.keys(byYear).sort(p3YearCmp);
+  var budgets=years.map(function(y){return byYear[y].b/1000000;});
+  var counts=years.map(function(y){return byYear[y].c;});
   p3Charts["year"]=new Chart(ctx,{
     type:"bar",
     data:{
@@ -7415,9 +6077,22 @@ function renderP3DistrictChart(){
   destroyP3Chart("district");
   var ctx=document.getElementById("p3ChartDistrict");
   if(!ctx)return;
-  var labels=["วังจันทร์","เมือง","แกลง","เขาชะเมา","บ้านค่าย","บ้านฉาง","ปลวกแดง"];
-  var data=[10,9,5,2,2,1,1];
-  var colors=["#14b8a6","#10b981","#f59e0b","#8b5cf6","#ef4444","#06b6d4","#ec4899"];
+  // project count per district, computed from p3Records (was hardcoded);
+  // most projects first, ties by larger budget
+  var byDist={};
+  p3Records.forEach(function(r){
+    var d=r.d||"ไม่ระบุ";
+    if(!byDist[d])byDist[d]={c:0,b:0};
+    byDist[d].c++;
+    byDist[d].b+=Number(r.b)||0;
+  });
+  var labels=Object.keys(byDist).sort(function(a,b){
+    return (byDist[b].c-byDist[a].c)||(byDist[b].b-byDist[a].b)||a.localeCompare(b,'th');
+  });
+  var data=labels.map(function(d){return byDist[d].c;});
+  var palette=["#14b8a6","#10b981","#f59e0b","#8b5cf6","#ef4444","#06b6d4","#ec4899","#64748b"];
+  var colors=labels.map(function(_,i){return palette[i%palette.length];});
+  var p3DistrictTotal=data.reduce(function(s,v){return s+v;},0)||1;
   p3Charts["district"]=new Chart(ctx,{
     type:"doughnut",
     data:{labels:labels,datasets:[{data:data,backgroundColor:colors,hoverOffset:4}]},
@@ -7425,7 +6100,7 @@ function renderP3DistrictChart(){
       responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{position:"right",labels:{font:{size:9},boxWidth:10,padding:6}},
-        tooltip:{callbacks:{label:function(c){return c.label+": "+c.parsed+" โครงการ ("+((c.parsed/30)*100).toFixed(0)+"%)";}}}
+        tooltip:{callbacks:{label:function(c){return c.label+": "+c.parsed+" โครงการ ("+((c.parsed/p3DistrictTotal)*100).toFixed(0)+"%)";}}}
       }
     }
   });
@@ -7458,8 +6133,16 @@ function renderP3UnitsChart(){
   destroyP3Chart("units");
   var ctx=document.getElementById("p3ChartUnits");
   if(!ctx)return;
-  var labels=["สสจ.ระยอง","รพ.เขาชะเมาฯ","รพ.สต.บ้านวังจันทร์","รพ.สต.บ้านเขาตาอิ๋น","รพ.สต.กะเฉด","รพ.ปลวกแดง"];
-  var data=[363000,190120,149900,140850,114080,99900];
+  // Top 6 units by total budget, computed from p3Records (was hardcoded)
+  var byUnit={};
+  p3Records.forEach(function(r){
+    if(!r.u)return;
+    byUnit[r.u]=(byUnit[r.u]||0)+(Number(r.b)||0);
+  });
+  var labels=Object.keys(byUnit).sort(function(a,b){
+    return (byUnit[b]-byUnit[a])||a.localeCompare(b,'th');
+  }).slice(0,6);
+  var data=labels.map(function(u){return byUnit[u];});
   p3Charts["units"]=new Chart(ctx,{
     type:"bar",
     data:{
@@ -7506,6 +6189,11 @@ function loadP3List(){
   renderP3Page();
 }
 
+// P3 rows can come from the live Google Sheet (new projects), so text
+// must be escaped before going into innerHTML. Same as esc() in the
+// events-strip script, which isn't reachable from here.
+function p3Esc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':String(s)); return d.innerHTML; }
+
 function renderP3Page(){
   var filtered=p3FilteredRecords;
   var totalPages=Math.max(1,Math.ceil(filtered.length/p3PageSize));
@@ -7528,10 +6216,10 @@ function renderP3Page(){
     var tr=document.createElement("tr");
     tr.innerHTML=
       "<td style=\"color:var(--text-gray);font-size:0.72rem;\">"+(start+i+1)+"</td>"+
-      "<td style=\"font-size:0.75rem;font-weight:700;text-align:center;\">"+r.y+"</td>"+
-      "<td style=\"font-size:0.75rem;font-weight:600;\">"+r.d+"</td>"+
-      "<td style=\"font-size:0.75rem;\">"+r.u+"</td>"+
-      "<td style=\"font-size:0.78rem;\">"+r.n+"</td>"+
+      "<td style=\"font-size:0.75rem;font-weight:700;text-align:center;\">"+p3Esc(r.y)+"</td>"+
+      "<td style=\"font-size:0.75rem;font-weight:600;\">"+p3Esc(r.d)+"</td>"+
+      "<td style=\"font-size:0.75rem;\">"+p3Esc(r.u)+"</td>"+
+      "<td style=\"font-size:0.78rem;\">"+p3Esc(r.n)+"</td>"+
       "<td style=\"text-align:right;font-size:0.75rem;color:#14b8a6;font-weight:600;\">฿"+r.b.toLocaleString()+"</td>";
     var statusTd=document.createElement("td");
     statusTd.innerHTML=statusBadge;
@@ -7631,7 +6319,7 @@ function buildP3DistrictTable(){
     var unitCount=Object.keys(row.units).length;
     var tr=document.createElement("tr");
     tr.innerHTML=
-      "<td><strong>"+row.d+"</strong></td>"+
+      "<td><strong>"+p3Esc(row.d)+"</strong></td>"+
       "<td style=\"text-align:center;font-weight:700;color:#14b8a6;\">"+row.c+"</td>"+
       "<td style=\"text-align:right;\">฿"+Number(row.b).toLocaleString(undefined,{maximumFractionDigits:0})+"</td>"+
       "<td style=\"text-align:right;\">฿"+Number(avg).toLocaleString()+"</td>"+
@@ -7856,6 +6544,17 @@ function p1ApiRecordToLegacy(r) {
   };
 }
 
+// "2026-12-19T..." / "2026-12-19 10:00:00" → "19 ธ.ค. 2569" in Thai time (empty string if unreadable)
+function p1ThaiDate(v) {
+  var str = String(v || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}/.test(str)) return '';
+  // date-only / "yyyy-MM-dd HH:mm:ss" (no zone) are already Thai local time
+  if (!/[zZ]|[+-]\d{2}:?\d{2}$/.test(str)) str = str.replace(' ', 'T') + (str.length <= 10 ? 'T00:00:00' : '') + '+07:00';
+  var d = new Date(str);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric' });
+}
+
 function loadP1Data(retriesLeft) {
   if (retriesLeft === undefined) retriesLeft = 1;
   if (window.p1DataLoading) return;
@@ -7891,11 +6590,19 @@ function loadP1Data(retriesLeft) {
       window.p1DataLoading = false;
       var badge = document.getElementById('p1-live-status');
       if (badge) {
-        var d = json.updatedAt ? json.updatedAt.substring(0, 10) : new Date().toISOString().substring(0, 10);
-        badge.innerHTML = '<span style="display:inline-block;font-size:0.72rem;'
-          + 'background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:6px;margin-bottom:0.5rem;">'
-          + '● ข้อมูล: ' + ((json.summary && json.summary.totalRecords) || 0) + ' รายการ · อัปเดต ' + d
-          + (json.live && json.live.added ? ' · ลงทะเบียนผ่านแบบฟอร์ม ' + json.live.added + ' หลัง' : '') + '</span>';
+        var d = ((json.live && json.live.ok && p1ThaiDate(json.live.updatedAt)) || p1ThaiDate(json.updatedAt)) || '—';
+        var p1Count = ((json.summary && json.summary.totalRecords) || 0) + ' รายการ · อัปเดต ' + d;
+        if (json.live && json.live.ok) {
+          badge.innerHTML = '<span style="display:inline-block;font-size:0.72rem;'
+            + 'background:#d1fae5;color:#065f46;padding:2px 10px;border-radius:6px;margin-bottom:0.5rem;">'
+            + '● ข้อมูล: ' + p1Count
+            + (json.live.added ? ' · ลงทะเบียนผ่านแบบฟอร์ม ' + json.live.added + ' หลัง' : '') + '</span>';
+        } else {
+          // live ledger unavailable — p1-live-status.js already console.warn'ed the reason
+          badge.innerHTML = '<span style="display:inline-block;font-size:0.72rem;'
+            + 'background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 10px;border-radius:6px;margin-bottom:0.5rem;">'
+            + '⚠ แสดงข้อมูลจากรายงานล่าสุด (ข้อมูลสดไม่พร้อม) · ' + p1Count + '</span>';
+        }
       }
       initProject1();
     })
@@ -7912,7 +6619,7 @@ function loadP1Data(retriesLeft) {
         el.innerHTML =
           '<div style="text-align:center;padding:2rem 1rem;">'
           + '<p style="color:#dc2626;font-size:0.9rem;font-weight:600;">⚠ ไม่สามารถโหลดข้อมูลโครงการ 1 ได้</p>'
-          + '<p style="font-size:0.78rem;color:#6b7280;margin:0.4rem 0 0.8rem;">' + String(err) + '</p>'
+          + '<p style="font-size:0.78rem;color:#6b7280;margin:0.4rem 0 0.8rem;">กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วกด "ลองอีกครั้ง"</p>'
           + '<button onclick="window.p1DataLoaded=false;loadP1Data();"'
           + ' style="padding:6px 18px;background:#0f766e;color:#fff;border:none;border-radius:6px;font-size:0.82rem;cursor:pointer;font-family:inherit;">'
           + 'ลองอีกครั้ง</button></div>';
@@ -8621,6 +7328,28 @@ document.addEventListener('click', function(e) {
 
 <script src="assets/js/search-alias.js"></script>
 <script src="assets/js/main.js"></script>
+
+<script>
+/* a11y (UX): Enter/Space on non-native [role=button] → same as click; sync aria-expanded of accordion headers.
+   Does not touch any data or existing logic. */
+(function () {
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || t.getAttribute('role') !== 'button') return;
+    if (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT') return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); t.click(); }
+  });
+  if (!window.MutationObserver) return;
+  for (var i = 1; i <= 4; i++) (function (item) {
+    if (!item) return;
+    var h = item.querySelector('.acc-header');
+    if (!h) return;
+    var sync = function () { h.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false'); };
+    sync();
+    new MutationObserver(sync).observe(item, { attributes: true, attributeFilter: ['class'] });
+  })(document.getElementById('accItem' + i));
+})();
+</script>
 
 </body>
 </html>
